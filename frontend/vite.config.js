@@ -11,5 +11,19 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: "./src/setupTests.js",
+    coverage: {
+      enabled: true,
+      provider: "v8",
+      reporter: ["text"],
+      // The critical paths: the three required components plus the logic they depend on
+      include: [
+        "src/components/{PropertyFilters,Pagination,PropertyCard,ErrorBoundary}.jsx",
+        "src/hooks/**/*.js",
+        "src/utils/**/*.js",
+        "src/api/**/*.js",
+      ],
+      exclude: ["**/*.test.{js,jsx}"],
+      thresholds: { statements: 70, lines: 70 },
+    },
   },
 });
