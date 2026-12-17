@@ -29,11 +29,11 @@ export default function ListingsPage() {
       ...filters,
       ...(sortBy ? { sortBy, sortOrder } : {}),
       limit: itemsPerPage,
-      offset: (currentPage - 1) * itemsPerPage,
+      offset: (currentPage - 1) * itemsPerPage, // rows to skip: page 1 skips 0, page 2 skips 20, page 3 skips 40...
     };
   }, [filters, sort, currentPage, itemsPerPage]);
 
-  const requestKey = JSON.stringify(params);
+  const requestKey = JSON.stringify(params); // identifies which request an answer belongs to, so a slow old response cannot over
 
   useEffect(() => {
     let ignore = false;
@@ -69,8 +69,8 @@ export default function ListingsPage() {
     window.scrollTo(0, 0);
   };
 
-  const totalPages = data ? Math.ceil(data.total / itemsPerPage) : 0;
-  const start = data ? data.offset + 1 : 0;
+  const totalPages = data ? Math.ceil(data.total / itemsPerPage) : 0; // round up so a partly filled last page still counts
+  const start = data ? data.offset + 1 : 0; // offset is 0-based but the "Showing X-Y" range reads 1-based
   const end = data ? data.offset + data.results.length : 0;
   const showResults = Boolean(data) && !error;
 
